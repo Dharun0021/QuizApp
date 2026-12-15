@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-deployment
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: quiz-app
+  template:
+    metadata:
+      labels:
+        app: quiz-app
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: quiz-container
+          image: 951614974292.dkr.ecr.ap-southeast-2.amazonaws.com/quiz-app:latest
+          ports:
+            - containerPort: 80
