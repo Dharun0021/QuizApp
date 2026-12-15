@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: quiz-replicaset
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: quiz-rs
+  template:
+    metadata:
+      labels:
+        app: quiz-rs
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: quiz-container
+          image: 951614974292.dkr.ecr.ap-southeast-2.amazonaws.com/quiz-app:latest
+          ports:
+            - containerPort: 80
