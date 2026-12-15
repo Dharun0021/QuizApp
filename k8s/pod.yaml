@@ -5,6 +5,8 @@ metadata:
   labels:
     app: quiz-test
 spec:
+  imagePullSecrets:
+    - name: ecr-secret
   containers:
     - name: quiz-container
       image: 951614974292.dkr.ecr.ap-southeast-2.amazonaws.com/quiz-app:latest
