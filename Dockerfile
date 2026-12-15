@@ -25,7 +25,7 @@ RUN rm -rf /usr/share/nginx/html/*
 
 # Copy built React files from Stage 1
 # NOTE: If your project uses Vite, change /app/build to /app/dist
-COPY --from=builder /app/build /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Custom NGINX config to support React Router (SPA fallback to index.html)
 RUN echo 'server { \
