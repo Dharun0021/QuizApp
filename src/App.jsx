@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Quiz } from './components/quiz/quiz'
+import { Quiz } from './components/quiz/Quiz'
 
 
 function App() {
