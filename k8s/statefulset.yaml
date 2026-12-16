@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: quiz-db
+spec:
+  serviceName: "quiz-db-service"
+  replicas: 3
+  selector:
+    matchLabels:
+      app: quiz-db
+  template:
+    metadata:
+      labels:
+        app: quiz-db
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: quiz-db-container
+          image: 951614974292.dkr.ecr.ap-southeast-2.amazonaws.com/quiz-app:latest
+          ports:
+            - containerPort: 80
